@@ -1,0 +1,6 @@
+path: ../catlak-segmentasyonu/data/catlak
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: crack

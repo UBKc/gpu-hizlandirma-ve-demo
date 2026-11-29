@@ -1,0 +1,6 @@
+path: ../beyin-tumoru-tespiti/data/beyin
+train: images/egitim
+val: images/ayrim
+test: images/test
+names:
+  0: tumor

@@ -1,0 +1,102 @@
+{
+  "beyin": {
+    "pt32": {
+      "map50": 0.9757,
+      "map50_95": 0.7068,
+      "cikarim_ortanca_ms": 10.58,
+      "cikarim_p90_ms": 11.93,
+      "boyut_mb": 5.25,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "pt16": {
+      "map50": 0.9652,
+      "map50_95": 0.7051,
+      "cikarim_ortanca_ms": 11.19,
+      "cikarim_p90_ms": 12.44,
+      "boyut_mb": 5.25,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "onnx": {
+      "map50": 0.9734,
+      "map50_95": 0.7108,
+      "cikarim_ortanca_ms": 6.35,
+      "cikarim_p90_ms": 7.06,
+      "boyut_mb": 10.17,
+      "onnx_saglayici": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "trt16": {
+      "map50": 0.9731,
+      "map50_95": 0.7091,
+      "cikarim_ortanca_ms": 1.54,
+      "cikarim_p90_ms": 1.8,
+      "boyut_mb": 56.85,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "trt32": {
+      "map50": 0.9735,
+      "map50_95": 0.7116,
+      "cikarim_ortanca_ms": 3.03,
+      "cikarim_p90_ms": 3.38,
+      "boyut_mb": 73.49,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    }
+  },
+  "catlak": {
+    "pt32": {
+      "map50": 0.5906,
+      "map50_95": 0.2082,
+      "cikarim_ortanca_ms": 12.78,
+      "cikarim_p90_ms": 15.81,
+      "boyut_mb": 5.77,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "pt16": {
+      "map50": 0.5907,
+      "map50_95": 0.2081,
+      "cikarim_ortanca_ms": 13.18,
+      "cikarim_p90_ms": 14.95,
+      "boyut_mb": 5.77,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "onnx": {
+      "map50": 0.5891,
+      "map50_95": 0.2052,
+      "cikarim_ortanca_ms": 7.39,
+      "cikarim_p90_ms": 8.43,
+      "boyut_mb": 11.14,
+      "onnx_saglayici": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "trt16": {
+      "map50": 0.5892,
+      "map50_95": 0.2038,
+      "cikarim_ortanca_ms": 1.82,
+      "cikarim_p90_ms": 2.05,
+      "boyut_mb": 57.57,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    },
+    "trt32": {
+      "map50": 0.5884,
+      "map50_95": 0.205,
+      "cikarim_ortanca_ms": 3.75,
+      "cikarim_p90_ms": 4.28,
+      "boyut_mb": 75.81,
+      "onnx_saglayici": null,
+      "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    }
+  }
+}
