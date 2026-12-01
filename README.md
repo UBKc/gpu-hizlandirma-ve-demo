@@ -76,4 +76,4 @@ python olc.py
 
 ## Lisans
 
-AGPL-3.0 (Ultralytics AGPL-3.0 lisanslı).
+AGPL-3.0 (Ultralytics AGPL-3.0 lisanslı). `ornekler/` klasöründeki üç görüntü veri setlerinden: beyin MR'ı Ultralytics Brain Tumor (AGPL-3.0), çatlak Ultralytics Crack Segmentation (kamu malı), atık TrashNet (MIT).
