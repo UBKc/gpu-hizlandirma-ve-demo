@@ -2,7 +2,7 @@ ultralytics>=8.4
 gradio
 onnx
 onnxslim
-onnxruntime-gpu
+onnxruntime-gpu==1.22.0
 tensorrt-cu12
 opencv-python
 numpy

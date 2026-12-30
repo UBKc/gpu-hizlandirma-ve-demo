@@ -36,12 +36,12 @@ Hepsi test setinde. Doğruluk için tüm test seti batch 1 ile değerlendirildi.
 - **TensorRT FP16, PyTorch'tan yaklaşık 7 kat hızlı** (beyin 10,58 → 1,54 ms, çatlak 12,78 → 1,82 ms). Doğruluk kaybı en fazla 0,5 puan (çatlakta maske mAP50-95: 0,208 → 0,204). TensorRT modeli bu karta özel derliyor: katmanları birleştiriyor ve en hızlı çekirdekleri seçiyor.
 - **PyTorch'ta FP16 hiç hızlandırmadı.** Model çok küçük ve tek görüntü işleniyor. Bu durumda süreyi hesaplama değil, Python ve çekirdek başlatma yükü belirliyor olabilir. TensorRT'de ise FP16 süreyi yarıya indirdi.
 - **PyTorch FP16'da beyin modelinin mAP50'si 0,976'dan 0,965'e düştü**, mAP50-95 ise neredeyse aynı kaldı. TensorRT FP16'da böyle bir düşüş yok. Sebebini ayrıca araştırmadım.
-- **TensorRT dosyaları büyük** (57-76 MB, PyTorch'ta 5-6 MB). Bu dosyalar sadece aynı ekran kartı ve aynı TensorRT sürümünde çalışıyor; başka bir makinede yeniden oluşturmak gerekiyor. Beyin modeli için oluşturmak 4,5 dakika sürdü.
+- **TensorRT dosyaları büyük** (57-76 MB, PyTorch'ta 5-6 MB). Bu dosyalar sadece aynı ekran kartı ve aynı TensorRT sürümünde çalışıyor; başka bir makinede yeniden oluşturmak gerekiyor. Beyin modelinin FP16 dosyasını oluşturmak yaklaşık 2 dakika sürdü.
 - **ONNX Runtime ekran kartında 1,7 kat hızlı.** Kurulumu TensorRT'den çok daha kolay ve dosya taşınabilir. Gerçekten ekran kartında çalıştığını kontrol ettim: `CUDAExecutionProvider` kullanılmış.
 
 ## Yaptığım hatalar
 
-- **İlk ölçümde Ultralytics'in doğrulama sırasında verdiği süreleri kullandım.** Rakamlar tutarsız çıktı: PyTorch FP16, FP32'den 4 kat yavaş (69 ms), ONNX GPU da PyTorch'tan yavaş görünüyordu. Her görüntü tek bir kez işlendiği için ısınma etkisi ortalamaya karışıyordu. Bu yüzden ısıtma turu ve 200 tekrarın ortancasıyla ölçen `tek_olcum.py`'yi yazdım, ilk rakamları kullanmadım.
+- **İlk ölçümde Ultralytics'in doğrulama sırasında verdiği süreleri kullandım.** Rakamlar tutarsız çıktı: PyTorch FP16, FP32'den 4 kat yavaş (69 ms), ONNX GPU da PyTorch'tan yavaş görünüyordu. Her görüntü tek bir kez işlendiği için ısınma etkisi ortalamaya karışıyordu. Bu yüzden ısıtma turu ve 200 tekrarın ortancasıyla ölçen `tek_olcum.py`'yi yazdım, ilk rakamları kullanmadım. ONNX'in yavaş görünmesinin sebebi ise başkaydı: ONNX Runtime 1.32 CUDA 13 istiyor, bende CUDA 12.8 olduğu için ekran kartını kullanamayıp işlemciye düşmüş. 1.22 ile ekran kartında çalıştı, `requirements.txt`'e de bu sürümü yazdım.
 - **Bütün ölçümleri tek süreçte yaparken çatlak modelinin TensorRT dönüşümü çöktü** (Windows'ta bellek erişim hatası). Her ölçümü ayrı süreçte çalıştırınca (`olc.py`) aynı dönüşüm sorunsuz tamamlandı. Asıl sebebi bulamadım, ama ayrı süreç hem bunu çözdü hem de bir çökme diğer ölçümleri etkilemiyor.
 
 ## Demo
@@ -67,12 +67,15 @@ Hepsi test setinde. Doğruluk için tüm test seti batch 1 ile değerlendirildi.
 ## Çalıştırma
 
 ```
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 python demo.py
 python olc.py
 ```
 
-`olc.py` için beyin tümörü ve çatlak repolarının bu reponun yanında olması ve içlerinde `veri_hazirla.py`'nin çalıştırılmış olması gerekiyor. TensorRT için NVIDIA ekran kartı şart. Ben Windows'ta Python 3.13, PyTorch 2.11 (CUDA 12.8), ONNX Runtime GPU 1.32 ve TensorRT 11.5 kullandım.
+PyTorch'un CUDA sürümünü ilk sırada kurmak gerekiyor, yoksa Windows'ta pip işlemci sürümünü kuruyor ve `olc.py` çalışmıyor. `ekran_goruntusu.py` için bir kere `playwright install chromium` çalıştırmak lazım.
+
+`olc.py` için beyin tümörü ve çatlak repolarının bu reponun yanında olması ve içlerinde `veri_hazirla.py`'nin çalıştırılmış olması gerekiyor. TensorRT için NVIDIA ekran kartı şart. Ben Windows'ta Python 3.13, PyTorch 2.11 (CUDA 12.8), ONNX Runtime GPU 1.22 ve TensorRT 11.5 kullandım.
 
 ## Lisans
 
